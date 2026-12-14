@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>קוד הסוכן</title>
+<meta name="claude:search" content="משחק תכנות בבלוקים בעברית לילדים בגיל 11, לשחקן אחד או לשניים בתורות. מרכיבים תוכנית מפקודות קדימה, פנה ימינה, פנה שמאלה ולולאות חזרה, כדי להוביל סוכן רובוטי במבוך על לוח שרטוט כחול, לאסוף מפתחות, לעקוף לייזרים ולהגיע לתיק הסודי. עשרה שלבים עם כוכבים לפי מספר הבלוקים. משחק חשיבה אלגוריתמית ותכנות לילדים.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Suez+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful spy mission for 11-year-olds, short commands, lots of encouragement
+   IDEA: an engineer's blueprint of a secret base, where the agent robot follows a program
+   PICTURE: the maze board on a blueprint grid, robot sliding and turning cell by cell
+   COLOUR and TYPE: blueprint cobalt with white lines, hot pink for action, yellow keys; Suez One + Rubik
+   LAYOUT: mission bar on top; board beside the command panel, stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#eef3ff,#0a1838);--ink:light-dark(#0e1f4a,#e9efff);--panel:light-dark(#fff,#13285a);--line:light-dark(#cdd9f5,#2a4583);--mut:light-dark(#4f5f86,#a6b6dc);--blue:#1b4cb8;--blue2:#123a94;--pink:#ff3f81;--yel:#ffd23f;--ok:#17a06b;--no:#e0453a;
+--cF:#2f7de1;--cT:#7a4fd6;--cL:#f08a1c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Suez One',Rubik,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.top{background:var(--blue);color:#fff;padding:10px max(4vw,16px);display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;border-bottom:5px solid var(--pink);background-image:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px);background-size:20px 20px}
+.brand{font-family:'Suez One',serif;font-size:26px;display:flex;align-items:center;gap:10px}
+.brand svg{width:36px;height:36px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:#ffffff22;border-radius:99px;padding:4px 12px;font-size:15px;white-space:nowrap}
+.chip b{color:var(--yel)}
+.chip.on{background:var(--pink)}
+.chip.on b{color:#fff}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,16px)}
+/* intro */
+.intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.intro h1{font-size:clamp(42px,7vw,66px);color:var(--blue)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .intro h1{color:var(--yel)}}
+:root[data-theme=dark] .intro h1{color:var(--yel)}
+.lead{font-size:19px;margin:12px 0 18px;max-width:34em}
+.how{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:8px}
+.how li{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:10px 14px}
+.how b{color:var(--pink)}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.names label{display:grid;gap:4px;font-size:15px;color:var(--mut)}
+.names input{font-size:17px;padding:10px 14px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--panel)}
+.hero{background:var(--blue);border-radius:28px;padding:18px;box-shadow:0 14px 30px #1b4cb840;background-image:linear-gradient(#ffffff1c 1px,transparent 1px),linear-gradient(90deg,#ffffff1c 1px,transparent 1px);background-size:24px 24px}
+.hero svg{width:100%;display:block}
+@media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr)}.hero{order:-1;max-width:420px;width:100%;margin:auto}}
+@media(max-width:420px){.names{grid-template-columns:1fr}}
+/* level bar */
+.lvlbar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between}
+.lvlbar small{color:var(--mut);font-size:14px}
+.lvlbar h2{font-size:clamp(30px,5vw,44px);margin:2px 0 4px}
+.picks{display:flex;gap:6px;flex-wrap:wrap}
+.pk{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--panel);font-weight:700;display:grid;place-items:center;line-height:1;font-size:15px;padding:0}
+.pk i{display:block;font-style:normal;font-size:9px;color:var(--yel);letter-spacing:-1px;height:10px}
+.pk.cur{border-color:var(--pink);box-shadow:0 3px 0 var(--pink)}
+.pk:disabled{opacity:.35;cursor:default}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;margin-top:16px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.board{background:var(--blue);border-radius:24px;padding:clamp(10px,2vw,20px);box-shadow:0 0 0 4px var(--blue2),0 14px 30px #1b4cb840;background-image:linear-gradient(#ffffff1c 1px,transparent 1px),linear-gradient(90deg,#ffffff1c 1px,transparent 1px);background-size:20px 20px}
+.board svg{display:block;width:100%;max-height:62vh;margin:auto}
+.bot{transition:transform .32s ease-in-out}
+.bot.fast{transition-duration:.14s}
+.bot.crash{animation:crash .45s}
+.laser{animation:glow 1s ease-in-out infinite}
+.mission{color:#fff;margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px}
+.mission b{color:var(--yel)}
+.panel{background:var(--panel);border:2px solid var(--line);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.who{font-family:'Suez One',serif;font-size:23px;color:var(--pink);line-height:1.15}
+.tip{font-size:15px;color:var(--mut)}
+.pal{display:flex;flex-wrap:wrap;gap:8px}
+.cmd{min-height:50px;border:0;border-radius:14px;color:#fff;font-weight:700;padding:8px 14px;display:flex;align-items:center;gap:6px;box-shadow:0 4px 0 #0003}
+.cmd:active{transform:translateY(2px);box-shadow:0 2px 0 #0003}
+.cmd .ar{font-size:22px;line-height:1}
+.c-F{background:var(--cF)}.c-L,.c-R{background:var(--cT)}.c-LOOP,.c-END{background:var(--cL)}
+.loopset{display:flex;align-items:center;gap:4px;background:var(--bg);border-radius:14px;padding:3px}
+.loopset .st{width:40px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--panel);font-weight:700;font-size:20px;padding:0}
+.loopset .n{min-width:2.2em;text-align:center;font-weight:700}
+.prog{background:var(--bg);border-radius:16px;padding:10px;min-height:120px;max-height:320px;overflow:auto;display:flex;flex-direction:column;gap:5px}
+.prog .empty{color:var(--mut);font-size:15px;margin:auto;text-align:center}
+.blk{display:flex;align-items:center;gap:8px;color:#fff;border-radius:10px;padding:5px 10px;font-weight:500;font-size:15px;border:0;text-align:start;min-height:36px;width:fit-content;max-width:100%}
+.blk .x{opacity:.7;font-size:13px;margin-inline-start:6px}
+.blk:hover .x{opacity:1}
+.blk.run{outline:3px solid var(--yel);outline-offset:1px;transform:scale(1.04)}
+.count{font-size:14px;color:var(--mut)}
+.count b{color:var(--ink)}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px}
+.go{min-height:52px;border:0;border-radius:14px;background:var(--pink);color:#fff;font-weight:700;font-size:18px;padding:10px 22px;box-shadow:0 4px 0 #c42762}
+.go:active{transform:translateY(2px);box-shadow:0 2px 0 #c42762}
+.go:disabled{opacity:.5;cursor:default}
+.alt{min-height:52px;border-radius:14px;border:2px solid var(--line);background:transparent;font-weight:500;padding:8px 14px}
+.alt:disabled{opacity:.45;cursor:default}
+.fb{padding:10px 14px;border-radius:14px;font-size:16px}
+.fb.good{background:light-dark(#dcf3e7,#123f30)}.fb.no{background:light-dark(#fde5e0,#46201c)}.fb.info{background:light-dark(#fff4cc,#3d3410)}
+.ov{position:fixed;inset:0;background:#06123080;display:grid;place-items:center;padding:16px;z-index:9;overflow:auto}
+.md{background:var(--panel);border-radius:26px;max-width:460px;width:100%;padding:24px;text-align:center;border:4px solid var(--yel);animation:pop .4s;display:grid;gap:10px;justify-items:center}
+.md h2{font-size:34px;color:var(--pink)}
+.stars{font-size:46px;letter-spacing:4px;color:var(--yel);text-shadow:0 2px 0 #c9a21a;line-height:1}
+.stars span{color:var(--line);text-shadow:none}
+.score{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.score div{background:var(--bg);border-radius:16px;padding:10px 18px;min-width:120px}
+.score small{display:block;color:var(--mut);font-size:14px}
+.score b{font-family:'Suez One',serif;font-weight:400;font-size:34px;color:var(--blue)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .score b{color:var(--yel)}}
+:root[data-theme=dark] .score b{color:var(--yel)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.keys{font-size:13px;color:var(--mut)}
+@keyframes crash{30%{opacity:.3}60%{opacity:1}80%{opacity:.4}}
+@keyframes glow{50%{opacity:.55}}
+@keyframes pop{0%{transform:scale(.85)}100%{transform:scale(1)}}
+@media(max-width:480px){.panel{padding:14px}.cmd{padding:8px 10px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top" id="top"></header>
+<main class="wrap" id="view"><p>טוען את מטה הסוכנים…</p></main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const C=60, DX=[0,1,0,-1], DY=[-1,0,1,0], MAXB=30;
+/* map: # wall, . floor, S start, G secret file, K key, L laser. d: start direction 0 up,1 right,2 down,3 left */
+const LEVELS=[
+{n:'צעד ראשון',m:['.....','S..G.','.....'],d:1,par:3,hint:'לחצו "קדימה" כמה פעמים שצריך, ואז "הפעל".'},
+{n:'פנייה ראשונה',m:['S..#','##.#','##.G'],d:1,par:7,hint:'"פנה ימינה" מסובב את הסוכן במקום. הוא זז רק כשאומרים לו "קדימה".'},
+{n:'המפתח',m:['S.K.','###.','G...'],d:1,par:10,hint:'אוספים מפתח כשעוברים עליו. צריך את כל המפתחות לפני שמגיעים לתיק.'},
+{n:'הלולאה',m:['#########','S.......G','#########'],d:1,par:3,hint:'חדש! במקום 8 פעמים "קדימה": "חזור ×8", אחריו "קדימה" אחד, ואז "סוף חזרה".'},
+{n:'מדרגות',m:['S#####','..####','#..###','##..##','###..#','####.G'],d:2,par:9,hint:'מצאו את התבנית שחוזרת על עצמה, ושימו אותה בתוך לולאה.'},
+{n:'לייזרים',m:['S..L..','.#.#..','.L...G'],d:1,par:9,hint:'נגיעה בלייזר אדום מפעילה אזעקה. עקפו אותו!'},
+{n:'שני מפתחות',m:['K...#','.##.#','S##.K','...G.'],d:0,par:15,hint:'תכננו מסלול שעובר דרך שני המפתחות לפני התיק.'},
+{n:'הריבוע',m:['S...K','G###.','.###.','.###.','K...K'],d:1,par:9,hint:'אפשר לשים לולאה בתוך לולאה!'},
+{n:'מבוך הסוכן',m:['S.#.....','..#.##LK','#...#...','#.###.#.','..L...#G'],d:1,par:18,hint:'יש קטעים ישרים ארוכים? לולאה חוסכת בלוקים.'},
+{n:'המשימה הסופית',m:['S#K..#...','.#.#.#.#.','...#..K#G'],d:2,par:14,hint:'מסלול נחש: אותה תבנית חוזרת פעמיים.'}
+];
+const LOOP_FROM=3;
+const NAME={F:'קדימה',L:'פנה שמאלה',R:'פנה ימינה',END:'סוף חזרה'};
+const ARROW={F:'↑',L:'↺',R:'↻',LOOP:'⟳',END:'⤶'};
+
+let G={names:['',''],scores:[0,0],cur:0,best:[],unlocked:1};
+try{Object.assign(G,JSON.parse(localStorage.getItem('agentCodeSave'))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem('agentCodeSave',JSON.stringify(G))}catch(e){}};
+let L=null; /* live level state */
+const two=()=>!!G.names[1];
+
+function top(){
+  const logo='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="21" r="15" fill="#fff"/><rect x="9" y="15" width="22" height="8" rx="4" fill="#0e1f4a"/><line x1="20" y1="6" x2="20" y2="2" stroke="#ff3f81" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="2.5" r="2.5" fill="#ffd23f"/></svg>';
+  $('#top').innerHTML=`<div class="brand">${logo}קוד הסוכן</div>`+(L?`<div class="chips">${G.names.filter(Boolean).map((n,i)=>`<span class="chip ${G.cur===i&&two()?'on':''}">${esc(n)}: <b>${G.scores[i]}</b></span>`).join('')}</div>`:'');
+}
+
+function botSvg(){return `<g><circle r="21" fill="#fff" stroke="#0e1f4a" stroke-width="3"/><rect x="-15" y="-9" width="30" height="10" rx="5" fill="#0e1f4a"/><circle cx="-7" cy="-4" r="2" fill="#5fd0ff"/><circle cx="7" cy="-4" r="2" fill="#5fd0ff"/><path d="M-7 8 Q0 13 7 8" stroke="#0e1f4a" stroke-width="2.5" fill="none" stroke-linecap="round"/><polygon points="0,-33 -8,-23 8,-23" fill="#ff3f81"/></g>`}
+
+function showSetup(){
+  L=null;top();
+  $('#view').innerHTML=`<section class="intro"><div>
+    <h1>קוד הסוכן</h1>
+    <p class="lead">הסוכן הרובוטי שלנו צריך להגיע לתיק הסודי בבסיס השרטוטים. אבל הוא רובוט: הוא מבין רק פקודות, ועושה בדיוק מה שכתוב בתוכנית. אתם המתכנתים!</p>
+    <ul class="how">
+      <li><b>מרכיבים תוכנית</b> מבלוקים: קדימה, פנה ימינה, פנה שמאלה, ובהמשך גם לולאות "חזור".</li>
+      <li><b>לוחצים "הפעל"</b> ורואים את הסוכן מבצע. טעיתם? מתקנים ומנסים שוב, כמו מתכנתים אמיתיים.</li>
+      <li><b>פחות בלוקים, יותר כוכבים.</b> משחקים לבד, או בשניים: מתחלפים בכל שלב, והשותף עוזר לחשוב.</li>
+    </ul>
+    <form id="setup"><div class="names">
+      <label>סוכן ראשון<input id="n1" maxlength="14" placeholder="שם" value="${esc(G.names[0]||'')}" autocomplete="off"></label>
+      <label>סוכן שני (לא חובה)<input id="n2" maxlength="14" placeholder="שם, אם משחקים בשניים" value="${esc(G.names[1]||'')}" autocomplete="off"></label>
+    </div>
+    <div class="row" style="justify-content:flex-start"><button class="go" type="submit">${G.unlocked>1?'ממשיכים במשימה':'מתחילים במשימה'}</button>${G.unlocked>1?'<button class="alt" type="button" id="wipe">מתחילים מחדש</button>':''}</div></form>
+  </div>
+  <div class="hero" aria-hidden="true"><svg viewBox="0 0 300 220">
+    <path d="M30 170 H150 V70 H270" stroke="#ffd23f" stroke-width="4" stroke-dasharray="10 9" fill="none" stroke-linecap="round"/>
+    <rect x="236" y="44" width="50" height="40" rx="6" fill="#ffd23f"/><rect x="236" y="38" width="22" height="10" rx="3" fill="#ffd23f"/><text x="261" y="70" font-size="14" text-anchor="middle" fill="#0e1f4a" font-family="Rubik" font-weight="700">סודי</text>
+    <rect x="150" y="120" width="60" height="10" fill="#ff3f81" class="laser" opacity=".9"/>
+    <g transform="translate(150 70) scale(.9)"><g transform="translate(-20 0)"><circle cx="0" cy="0" r="0"/></g></g>
+    <g transform="translate(60 170) scale(1.7) rotate(90)">${botSvg()}</g>
+  </svg></div></section>`;
+}
+
+function loadLevel(i){
+  const lv=LEVELS[i],grid=lv.m.map(r=>r.split(''));let sx=0,sy=0;const keys=[];
+  grid.forEach((r,y)=>r.forEach((c,x)=>{if(c==='S'){sx=x;sy=y}if(c==='K')keys.push(x+','+y)}));
+  L={i,lv,grid,sx,sy,keys,prog:(L&&L.i===i)?L.prog:[],loopN:3,running:false,msg:null,fast:L?L.fast:false,runId:0};
+  resetBot();renderLevel();
+}
+function resetBot(){Object.assign(L,{x:L.sx,y:L.sy,dir:L.lv.d,rot:L.lv.d*90,got:new Set(),active:-1})}
+const cell=(x,y)=>(L.grid[y]&&L.grid[y][x])||'#';
+
+function boardSvg(){
+  const W=L.grid[0].length*C,H=L.grid.length*C;let s='';
+  L.grid.forEach((r,y)=>r.forEach((c,x)=>{
+    const X=x*C,Y=y*C;
+    if(c==='#'){s+=`<rect x="${X+2}" y="${Y+2}" width="${C-4}" height="${C-4}" rx="8" fill="#0d2f7a"/><rect x="${X+2}" y="${Y+2}" width="${C-4}" height="8" rx="4" fill="#3c6ad1"/>`;return}
+    s+=`<rect x="${X+2}" y="${Y+2}" width="${C-4}" height="${C-4}" rx="8" fill="#e9f0ff"/>`;
+    if(c==='S')s+=`<circle cx="${X+30}" cy="${Y+30}" r="22" fill="none" stroke="#9db4e8" stroke-width="3" stroke-dasharray="5 5"/>`;
+    if(c==='L')s+=`<rect class="laser" x="${X+4}" y="${Y+24}" width="${C-8}" height="12" rx="6" fill="#ff2d55"/><circle cx="${X+8}" cy="${Y+30}" r="6" fill="#7a0f24"/><circle cx="${X+C-8}" cy="${Y+30}" r="6" fill="#7a0f24"/>`;
+    if(c==='K')s+=`<g id="k${x}_${y}"><circle cx="${X+22}" cy="${Y+30}" r="9" fill="none" stroke="#e0a800" stroke-width="5"/><rect x="${X+30}" y="${Y+27}" width="20" height="6" rx="2" fill="#e0a800"/><rect x="${X+42}" y="${Y+33}" width="5" height="8" fill="#e0a800"/></g>`;
+    if(c==='G')s+=`<rect x="${X+10}" y="${Y+18}" width="40" height="30" rx="4" fill="#ffd23f" stroke="#c99a00" stroke-width="2"/><rect x="${X+10}" y="${Y+13}" width="17" height="8" rx="2" fill="#ffd23f"/><text x="${X+30}" y="${Y+38}" font-size="12" text-anchor="middle" fill="#0e1f4a" font-family="Rubik" font-weight="700">סודי</text>`;
+  }));
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="לוח המשימה">${s}<g id="bot" class="bot ${L.fast?'fast':''}" style="${botPos()}">${botSvg()}</g></svg>`;
+}
+const botPos=()=>`transform:translate(${L.x*C+30}px,${L.y*C+30}px) rotate(${L.rot}deg)`;
+
+function progHtml(){
+  if(!L.prog.length)return '<p class="empty">התוכנית ריקה.<br>לחצו על בלוקים כדי להוסיף פקודות.</p>';
+  let depth=0;
+  return L.prog.map((b,i)=>{
+    if(b.t==='END')depth=Math.max(0,depth-1);
+    const pad=depth*22;if(b.t==='LOOP')depth++;
+    const label=b.t==='LOOP'?`חזור ×${b.n}`:NAME[b.t];
+    return `<button class="blk c-${b.t} ${L.active===i?'run':''}" style="margin-inline-start:${pad}px" data-del="${i}" ${L.running?'disabled':''} aria-label="${label}, לחצו כדי למחוק">${ARROW[b.t]} ${label}<span class="x">✕</span></button>`;
+  }).join('');
+}
+
+function renderLevel(){
+  top();
+  const lv=L.lv,i=L.i,loop=i>=LOOP_FROM,who=G.names[G.cur]||G.names[0];
+  const k=L.keys.length;
+  $('#view').innerHTML=`<section>
+  <div class="lvlbar"><div><small>שלב ${i+1} מתוך ${LEVELS.length}</small><h2>${lv.n}</h2></div>
+    <div class="picks" aria-label="בחירת שלב">${LEVELS.map((_,j)=>`<button class="pk ${j===i?'cur':''}" data-lv="${j}" ${j>=G.unlocked||L.running?'disabled':''} aria-label="שלב ${j+1}">${j+1}<i>${'★'.repeat(G.best[j]||0)}</i></button>`).join('')}</div></div>
+  <div class="grid">
+    <div class="board"><div id="bd">${boardSvg()}</div>
+      <div class="mission"><span>משימה: להגיע ל<b>תיק הסודי</b></span>${k?`<span id="kc">מפתחות: <b>${L.got.size}/${k}</b></span>`:''}<span>יעד לשלושה כוכבים: <b>${lv.par}</b> בלוקים או פחות</span></div>
+    </div>
+    <aside class="panel">
+      <div class="who">${two()?`${esc(who)}, תורך לתכנת!`:'תכנתו את הסוכן'}</div>
+      <p class="tip">${lv.hint}</p>
+      <div class="pal">
+        <button class="cmd c-F" data-add="F"><span class="ar">↑</span>קדימה</button>
+        <button class="cmd c-L" data-add="L"><span class="ar">↺</span>פנה שמאלה</button>
+        <button class="cmd c-R" data-add="R"><span class="ar">↻</span>פנה ימינה</button>
+        ${loop?`<span class="loopset"><button class="cmd c-LOOP" data-add="LOOP"><span class="ar">⟳</span>חזור ×<span id="ln">${L.loopN}</span></button><button class="st" data-ln="-1" aria-label="פחות חזרות">−</button><button class="st" data-ln="1" aria-label="יותר חזרות">+</button></span>
+        <button class="cmd c-END" data-add="END"><span class="ar">⤶</span>סוף חזרה</button>`:''}
+      </div>
+      <div class="count">התוכנית: <b>${L.prog.length}</b> בלוקים${L.prog.length>lv.par?` (היעד: ${lv.par})`:''} · לחיצה על בלוק מוחקת אותו</div>
+      <div class="prog" id="prog">${progHtml()}</div>
+      ${L.msg?`<div class="fb ${L.msg[0]}">${L.msg[1]}</div>`:''}
+      <div class="ctrl">
+        <button class="go" id="run" ${L.running||!L.prog.length?'disabled':''}>${L.running?'מריץ…':'▶ הפעל'}</button>
+        <button class="alt" id="stop" ${L.running?'':'disabled'}>עצור</button>
+        <button class="alt" id="undo" ${L.running||!L.prog.length?'disabled':''}>מחק אחרון</button>
+        <button class="alt" id="clear" ${L.running||!L.prog.length?'disabled':''}>נקה הכול</button>
+        <button class="alt" id="speed">${L.fast?'מהירות: מהירה':'מהירות: רגילה'}</button>
+      </div>
+      <p class="keys">קיצורי מקלדת: חץ למעלה = קדימה, חצים לצדדים = פניות, Backspace = מחק, Enter = הפעל.</p>
+    </aside>
+  </div></section>`;
+}
+
+function refreshProg(){
+  const p=$('#prog');if(!p){renderLevel();return}
+  renderLevel();
+}
+
+function compile(prog){
+  const root={body:[]},stack=[root];
+  prog.forEach((b,i)=>{
+    if(b.t==='LOOP'){const n={n:b.n,body:[],i};stack[stack.length-1].body.push({loop:n});stack.push(n)}
+    else if(b.t==='END'){if(stack.length<2)throw 'יש "סוף חזרה" בלי "חזור" לפניו.';stack.pop()}
+    else stack[stack.length-1].body.push({t:b.t,i});
+  });
+  if(stack.length>1)throw 'יש "חזור" בלי "סוף חזרה". הוסיפו "סוף חזרה" אחרי הפקודות שחוזרות.';
+  const out=[];
+  const ex=body=>{for(const x of body){if(out.length>400)return;if(x.loop){for(let k=0;k<x.loop.n;k++)ex(x.loop.body)}else out.push(x)}};
+  ex(root.body);return out;
+}
+
+function updateBot(){
+  const b=$('#bot');if(b){b.setAttribute('style',botPos());b.classList.toggle('fast',L.fast)}
+  const kc=$('#kc');if(kc)kc.innerHTML=`מפתחות: <b>${L.got.size}/${L.keys.length}</b>`;
+  document.querySelectorAll('.blk').forEach((el,i)=>el.classList.toggle('run',i===L.active));
+}
+
+function run(){
+  let steps;
+  try{steps=compile(L.prog)}catch(err){L.msg=['no',err];renderLevel();return}
+  resetBot();L.running=true;L.msg=null;const id=++L.runId;renderLevel();
+  const wait=()=>L.fast?170:380;let s=0;
+  const finish=(kind,text)=>{L.running=false;L.active=-1;if(kind!=='win'){L.msg=[kind,text];renderLevel()}};
+  const tick=()=>{
+    if(id!==L.runId)return;
+    if(s>=steps.length){
+      finish('no',cell(L.x,L.y)==='G'?'הסוכן הגיע לתיק, אבל חסרים לו מפתחות. אספו את כולם קודם!':'התוכנית נגמרה, והסוכן עוד לא הגיע לתיק הסודי. הוסיפו או תקנו פקודות.');return}
+    const st=steps[s++];L.active=st.i;
+    if(st.t==='L'){L.dir=(L.dir+3)%4;L.rot-=90}
+    else if(st.t==='R'){L.dir=(L.dir+1)%4;L.rot+=90}
+    else{
+      const nx=L.x+DX[L.dir],ny=L.y+DY[L.dir],c=cell(nx,ny);
+      if(c==='#'){updateBot();const b=$('#bot');b&&b.classList.add('crash');finish('no','בום! הסוכן נתקע בקיר. בדקו לאן הוא פונה לפני ה"קדימה" הזה.');return}
+      L.x=nx;L.y=ny;
+      if(c==='L'){updateBot();setTimeout(()=>{if(id===L.runId)finish('no','אזעקה! הסוכן נגע בלייזר. נסו מסלול אחר.')},wait());return}
+      if(c==='K'&&!L.got.has(nx+','+ny)){L.got.add(nx+','+ny);const k=$(`#k${nx}_${ny}`);if(k)k.style.opacity='.15'}
+      if(c==='G'&&L.got.size===L.keys.length){updateBot();setTimeout(()=>{if(id===L.runId){finish('win');win()}},wait()+120);return}
+    }
+    updateBot();setTimeout(tick,wait());
+  };
+  setTimeout(tick,250);
+}
+
+function win(){
+  const n=L.prog.length,par=L.lv.par,stars=n<=par?3:n<=par+3?2:1,pts=10+stars*5,i=L.i;
+  const p=two()?G.cur:0,prevBest=G.best[i]||0;
+  G.scores[p]+=pts;G.best[i]=Math.max(prevBest,stars);G.unlocked=Math.max(G.unlocked,Math.min(LEVELS.length,i+2));
+  if(two())G.cur=1-G.cur;
+  save();renderLevel();
+  const last=i===LEVELS.length-1,next=G.names[G.cur]||G.names[0];
+  const ov=document.createElement('div');ov.className='ov';
+  ov.innerHTML=`<div class="md" role="dialog" aria-modal="true" aria-labelledby="mdt">
+    <h2 id="mdt">${last?'כל המשימות הושלמו!':'המשימה הושלמה!'}</h2>
+    <div class="stars" aria-label="${stars} כוכבים מתוך 3">${'★'.repeat(stars)}<span>${'★'.repeat(3-stars)}</span></div>
+    <p>השתמשתם ב־<b>${n}</b> בלוקים. ${stars===3?'תוכנית יעילה כמו של מתכנתים מקצועיים!':`היעד לשלושה כוכבים: ${par}. ${par<n&&L.i>=LOOP_FROM?'אולי לולאה תעזור?':'אפשר לנסות לקצר.'}`}</p>
+    <p>+${pts} נקודות ל${esc(G.names[p])}</p>
+    ${last?`<div class="score">${G.names.filter(Boolean).map((nm,j)=>`<div><small>${esc(nm)}</small><b>${G.scores[j]}</b></div>`).join('')}</div><p>אתם סוכנים־מתכנתים מוסמכים! אפשר לחזור לכל שלב ולנסות להשיג בו שלושה כוכבים.</p>`:''}
+    <div class="row">${last?'':`<button class="go" id="next">לשלב ${i+2}${two()?` · תור של ${esc(next)}`:''}</button>`}<button class="alt" id="again">שוב את השלב הזה</button></div></div>`;
+  document.body.appendChild(ov);(ov.querySelector('#next')||ov.querySelector('#again')).focus();
+}
+
+function add(t){
+  if(L.running||!L)return;
+  if(L.prog.length>=MAXB){L.msg=['info',`אפשר עד ${MAXB} בלוקים. נסו לקצר עם לולאות!`];renderLevel();return}
+  if(t!=='LOOP'&&t!=='END'||L.i>=LOOP_FROM)L.prog.push(t==='LOOP'?{t,n:L.loopN}:{t});
+  L.msg=null;resetBot();renderLevel();
+  const p=$('#prog');if(p)p.scrollTop=p.scrollHeight;
+}
+
+$('#view').addEventListener('submit',e=>{
+  e.preventDefault();
+  const a=$('#n1').value.trim()||'סוכן',b=$('#n2').value.trim();
+  if(a!==G.names[0]||b!==G.names[1]){G.scores=[0,0];G.cur=0}
+  G.names=[a,b];save();loadLevel(Math.min(G.unlocked-1,LEVELS.length-1));window.scrollTo(0,0);
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  const d=b.dataset;
+  if(d.add)add(d.add);
+  else if(d.ln){L.loopN=Math.max(2,Math.min(9,L.loopN+ +d.ln));$('#ln').textContent=L.loopN}
+  else if(d.del!=null&&!L.running){L.prog.splice(+d.del,1);L.msg=null;resetBot();renderLevel()}
+  else if(d.lv!=null){L=null;loadLevel(+d.lv)}
+  else if(b.id==='run')run();
+  else if(b.id==='stop'){L.runId++;L.running=false;L.active=-1;L.msg=['info','עצרתם את הסוכן. אפשר לתקן ולהפעיל שוב.'];renderLevel()}
+  else if(b.id==='undo'){L.prog.pop();L.msg=null;resetBot();renderLevel()}
+  else if(b.id==='clear'){L.prog=[];L.msg=null;resetBot();renderLevel()}
+  else if(b.id==='speed'){L.fast=!L.fast;renderLevel()}
+  else if(b.id==='next'){b.closest('.ov').remove();const n=L.i+1;L=null;loadLevel(n);window.scrollTo(0,0)}
+  else if(b.id==='again'){b.closest('.ov').remove();L.msg=null;resetBot();renderLevel()}
+  else if(b.id==='wipe'){G={names:G.names,scores:[0,0],cur:0,best:[],unlocked:1};save();showSetup()}
+});
+document.addEventListener('keydown',e=>{
+  if(!L||e.target.tagName==='INPUT'||$('.ov'))return;
+  const m={ArrowUp:'F',ArrowLeft:'L',ArrowRight:'R'}[e.key];
+  if(m){e.preventDefault();add(m)}
+  else if(e.key==='Backspace'&&!L.running&&L.prog.length){e.preventDefault();L.prog.pop();resetBot();renderLevel()}
+  else if(e.key==='Enter'&&!L.running&&L.prog.length&&!e.target.closest('button')){e.preventDefault();run()}
+});
+
+showSetup();
+}
+</script>
+</body>
+</html>

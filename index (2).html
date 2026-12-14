@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Dropshop</title>
+<meta name="claude:search" content="The Dropshop is an online storefront of handpicked home, desk, kitchen, fitness and travel products with real photos, where each product links out to Amazon to buy. Shoppers search for anything, filter by category, and if an item is not in the picks the search sends them to Amazon results. A departments section links to every major Amazon department. A settings menu switches the site language, including right-to-left languages. Bold orange and ink colours with parcels parachuting down in the hero. Also an affiliate shop or curated product catalogue.">
+<meta name="description" content="The Dropshop: handpicked gadgets for your home, desk, kitchen, fitness and travels, with links to buy on Amazon. Search any product or browse every Amazon department. Available in 7 languages.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://thedropshop-store.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Dropshop">
+<meta property="og:title" content="The Dropshop: good finds, dropped at your door">
+<meta property="og:description" content="Handpicked gadgets for home, desk, kitchen, fitness and travel. Search any product or browse every Amazon department.">
+<meta property="og:url" content="https://thedropshop-store.netlify.app/">
+<meta property="og:image" content="https://thedropshop-store.netlify.app/img/lamp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700;800&family=Heebo:wght@400;600;700;900&family=Noto+Sans+Arabic:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a confident little shop, playful but tidy
+   IDEA a parcel drop: products fall from the sky onto your doorstep
+   PICTURE parcels on orange parachutes over a skyline; real product photos in the grid
+   COLOUR white ground, ink #141414, drop orange #ff5a1f, cobalt #2343e6
+   TYPE Archivo Black display + Archivo text; Heebo for Hebrew, Noto Sans Arabic for Arabic
+   LAYOUT nav with settings; hero with title and big search; filter row; photo grid; Amazon fallback; how it works; footer */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121214);--ink:light-dark(#141414,#f3f1ee);--soft:light-dark(#f4f2ef,#1d1d21);--line:light-dark(#e3dfd9,#2e2e34);--mute:light-dark(#5b5853,#a9a59f);--or:#ff5a1f;--co:light-dark(#2343e6,#7d93ff);--sky:light-dark(#ffd9c7,#24150f);--tx:Archivo,Heebo,'Noto Sans Arabic',system-ui,sans-serif;--dp:'Archivo Black',Archivo,sans-serif;--dw:400}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root:lang(he){--tx:Heebo,system-ui,sans-serif;--dp:Heebo,sans-serif;--dw:900}
+:root:lang(ar){--tx:'Noto Sans Arabic',system-ui,sans-serif;--dp:'Noto Sans Arabic',sans-serif;--dw:900}
+:root:lang(ru){--dp:Archivo,system-ui,sans-serif;--dw:800}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--tx);overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;min-height:64px;position:relative}
+.logo{font:24px/1 'Archivo Black',Archivo,sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px;letter-spacing:-.02em;direction:ltr}
+.logo svg{width:30px;height:30px}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0;margin-inline-start:auto;padding:0}
+nav ul a{text-decoration:none;font-weight:600;padding:10px 0;display:inline-block}
+nav ul a:hover{color:var(--or)}
+.gear{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px var(--tx);cursor:pointer}
+.gear svg{width:20px;height:20px}
+.gear[aria-expanded=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.panel{position:absolute;top:calc(100% + 8px);inset-inline-end:max(5vw,16px);width:min(320px,calc(100vw - 32px));background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.18);padding:18px}
+.panel[hidden]{display:none}
+.phead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.phead h2{font-size:20px;margin:0}
+.x{width:40px;height:40px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);font-size:22px;cursor:pointer;line-height:1}
+.panel fieldset{border:0;margin:0;padding:0}
+.panel legend{font-weight:700;font-size:14px;color:var(--mute);margin-bottom:6px;padding:0}
+.lang{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 12px;border-radius:12px;cursor:pointer;font-size:16px}
+.lang:hover{background:var(--soft)}
+.lang input{accent-color:var(--or);width:18px;height:18px;margin:0}
+.lang small{margin-inline-start:auto;color:var(--mute);font-size:13px}
+.lang:has(input:checked){background:var(--or);color:#141414}
+.lang:has(input:checked) small{color:#141414}
+.notice{background:var(--ink);color:var(--bg)}
+.notice .wrap{display:flex;align-items:center;gap:14px;padding-block:14px}
+.notice svg{flex:none;width:30px;height:30px}
+.notice strong{font-size:clamp(18px,2.6vw,26px);line-height:1.3;font-weight:800}
+.hero{background:var(--sky);position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1;padding-block:clamp(36px,6vw,72px) 0}
+h1{font-family:var(--dp);font-weight:var(--dw);font-size:clamp(40px,7vw,76px);line-height:1.04;letter-spacing:-.03em;margin:0;max-width:12ch;text-wrap:balance}
+:lang(he) h1,:lang(ar) h1{letter-spacing:0;line-height:1.15}
+.lead{font-size:18px;max-width:46ch;margin:16px 0 20px}
+.hs{display:flex;gap:6px;max-width:560px;background:var(--bg);border-radius:999px;padding:6px;box-shadow:0 10px 30px rgba(120,40,10,.18)}
+.hs input{flex:1;min-height:48px;border:0;background:transparent;color:var(--ink);font:16px var(--tx);padding-inline:16px;border-radius:999px}
+.hslabel{display:block;font-weight:700;margin-bottom:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--bg);font:700 16px var(--tx);text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--or);color:#141414}
+.btn:focus-visible,.chip:focus-visible,input:focus-visible,.buy:focus-visible,.gear:focus-visible,.x:focus-visible{outline:3px solid var(--co);outline-offset:2px}
+[dir=rtl] .arr{display:inline-block;transform:scaleX(-1)}
+.scene{display:block;width:100%;height:clamp(200px,28vw,340px);margin-top:-30px}
+.drop{animation:fall 7s ease-in-out infinite alternate}
+.drop:nth-of-type(2){animation-delay:-2.5s}.drop:nth-of-type(3){animation-delay:-5s}
+@keyframes fall{from{transform:translateY(-14px)}to{transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){.drop{animation:none}}
+.band{padding-block:clamp(32px,5vw,64px)}
+h2{font-family:var(--dp);font-weight:var(--dw);font-size:clamp(30px,4vw,44px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0 24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px var(--tx);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{margin-inline-start:auto;position:relative;flex:1 1 220px;max-width:320px}
+.search input{width:100%;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:16px var(--tx);padding-block:0;padding-inline:40px 16px}
+.search svg{position:absolute;inset-inline-start:14px;top:13px;width:18px;height:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:20px}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg)}
+.pic{background:var(--soft);aspect-ratio:4/3;position:relative;overflow:hidden}
+.pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card:hover .pic img{transform:scale(1.04)}
+@media(prefers-reduced-motion:reduce){.pic img{transition:none}}
+.tag{position:absolute;top:12px;inset-inline-start:12px;background:var(--or);color:#141414;font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cat{font-size:13px;color:var(--mute);font-weight:600}
+.card h3{font-size:19px;line-height:1.25;margin:0}
+.card p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.buy{margin-top:10px;display:flex;justify-content:center;align-items:center;gap:8px;min-height:46px;border-radius:12px;background:var(--or);color:#141414;font-weight:700;text-decoration:none}
+.buy:hover{background:var(--ink);color:var(--bg)}
+.empty{grid-column:1/-1;padding:28px;text-align:center;border:1.5px dashed var(--line);border-radius:18px;color:var(--mute)}
+.amz{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px;border-radius:18px;background:var(--ink);color:var(--bg)}
+.amz h3{margin:0;font-size:20px}
+.amz .btn{background:var(--or);color:#141414;white-space:normal;text-align:center}
+.amz .btn:hover{background:var(--bg);color:var(--ink)}
+.note{margin:20px 0 0;color:var(--mute);font-size:14px}
+.deptband{background:var(--sky)}
+.depts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:12px;margin-top:24px}
+.dept{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px;padding:12px 18px;border-radius:14px;background:var(--bg);color:var(--ink);font-weight:700;font-size:16px;line-height:1.25;text-decoration:none;border:1px solid var(--line)}
+.dept:hover{background:var(--or);color:#141414;border-color:var(--or)}
+.dept:focus-visible{outline:3px solid var(--co);outline-offset:2px}
+.dept .arr{flex:none;color:var(--or)}
+.dept:hover .arr{color:#141414}
+.how{background:var(--ink);color:var(--bg)}
+.how h2{color:var(--bg)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px;margin-top:28px}
+.step svg{width:56px;height:56px;margin-bottom:10px}
+.step h3{margin:0 0 4px;font-size:20px}
+.step p{margin:0;opacity:.8}
+footer{background:var(--or);color:#141414}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px;padding-block:40px}
+footer h4{margin:0 0 6px;font-size:16px}
+footer p{margin:0;font-size:15px}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.disc{border-top:1.5px solid rgba(20,20,20,.25);font-size:14px;padding-block:16px;display:block}
+.disc summary{cursor:pointer;font-weight:700;margin-top:8px;min-height:32px}
+.disc ul{margin:6px 0 0;padding-inline-start:20px;columns:2 260px;font-size:13px}
+@media(max-width:600px){nav ul{margin-inline-start:0;order:3;width:100%}.gear{margin-inline-start:auto}.search{margin-inline-start:0;max-width:none}.scene{margin-top:0}.panel{inset-inline-end:16px}.hs{border-radius:18px;flex-wrap:wrap}.hs .btn{flex:1}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top" aria-label="The Dropshop"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 14a12 9 0 0 1 24 0z" fill="#ff5a1f"/><path d="M6 14l7 8M26 14l-7 8M16 14v8" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="21" width="10" height="9" rx="1.5" fill="currentColor"/></svg>The Dropshop</a>
+  <ul><li><a href="#shop" data-t="nav_shop">Shop</a></li><li><a href="#departments" id="navDept">Departments</a></li><li><a href="#how" data-t="nav_how">How it works</a></li><li><a href="#contact" data-t="nav_contact">Contact</a></li></ul>
+  <button class="gear" id="gear" type="button" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span id="curLang">English</span></button>
+  <div class="panel" id="panel" hidden role="dialog" aria-labelledby="ptitle">
+    <div class="phead"><h2 id="ptitle" data-t="settings">Settings</h2><button class="x" id="close" type="button" aria-label="Close">×</button></div>
+    <fieldset><legend data-t="lang_label">Language</legend><div id="langs"></div></fieldset>
+  </div>
+</div></nav>
+
+<div class="notice" role="note"><div class="wrap">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="26" height="19" rx="3" fill="#ff5a1f"/><circle cx="16" cy="16.5" r="5.5" fill="none" stroke="#141414" stroke-width="2.5"/><rect x="10" y="4" width="8" height="4" rx="1.5" fill="#ff5a1f"/></svg>
+  <strong data-t="banner">Photos are for illustration only. The actual product may look different.</strong>
+</div></div>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1 data-t="h1">Good finds, dropped at your door.</h1>
+    <p class="lead" data-t="lead">Handpicked gadgets for your home, desk and travels. We do the searching, Amazon does the shipping.</p>
+    <form class="hs-form" id="hsForm" role="search">
+      <label class="hslabel" for="hq" data-t="hs_label">What are you looking for?</label>
+      <div class="hs"><input id="hq" type="search" autocomplete="off"><button class="btn" type="submit"><span data-t="hs_btn">Search</span> <span class="arr" aria-hidden="true">→</span></button></div>
+    </form>
+  </div>
+  <svg class="scene" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <g id="para"><path d="M-60 0a60 44 0 0 1 120 0q-15-10-30 0q-15-10-30 0q-15-10-30 0q-15-10-30 0z" fill="#ff5a1f"/><path d="M-60 0a60 44 0 0 1 60-44v44q-15-10-30 0q-15-10-30 0z" fill="#ff7d4d"/><path d="M-58 2l40 58M58 2l-40 58M-20 0l8 60M20 0l-8 60" stroke="#141414" stroke-width="1.6" fill="none"/><rect x="-26" y="58" width="52" height="44" rx="4" fill="#c98b52"/><rect x="-26" y="58" width="52" height="12" fill="#b0763f"/><rect x="-5" y="58" width="10" height="44" fill="#e8c79c"/></g>
+      <linearGradient id="hz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a1f" stop-opacity="0"/><stop offset="1" stop-color="#ff5a1f" stop-opacity=".25"/></linearGradient>
+    </defs>
+    <rect width="1200" height="380" fill="url(#hz)"/>
+    <circle cx="980" cy="120" r="70" fill="#ffb08f" opacity=".7"/>
+    <g fill="#e7a587" opacity=".7" id="far"></g>
+    <g fill="#141414" id="near"></g>
+    <use class="drop" href="#para" x="760" y="70"/>
+    <use class="drop" href="#para" x="1040" y="20"/>
+    <use class="drop" href="#para" x="560" y="150"/>
+  </svg>
+</header>
+
+<main>
+<section class="band" id="shop"><div class="wrap">
+  <h2 data-t="shop_h">This week's drops</h2>
+  <p style="margin:0;color:var(--mute)" data-t="shop_sub">Every pick links to Amazon, where you see the live price, reviews and delivery time.</p>
+  <div class="tools">
+    <div class="chips" id="chips" role="group"></div>
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="q" type="search" autocomplete="off"></label>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="note" data-t="photo_note"></p>
+</div></section>
+
+<section class="band deptband" id="departments"><div class="wrap">
+  <h2 id="deptH">Shop all of Amazon</h2>
+  <p style="margin:0" id="deptSub"></p>
+  <div class="depts" id="depts"></div>
+</div></section>
+
+<section class="band how" id="how"><div class="wrap">
+  <h2 data-t="how_h">How The Dropshop works</h2>
+  <div class="steps">
+    <div class="step"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="none" stroke="#ff5a1f" stroke-width="5"/><path d="M35 35l12 12" stroke="#ff5a1f" stroke-width="6" stroke-linecap="round"/></svg><h3 data-t="s1h">We hunt</h3><p data-t="s1p"></p></div>
+    <div class="step"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="14" width="44" height="34" rx="5" fill="#ff5a1f"/><path d="M18 14v-4a10 10 0 0 1 20 0v4" fill="none" stroke="currentColor" stroke-width="4"/></svg><h3 data-t="s2h">You pick</h3><p data-t="s2p"></p></div>
+    <div class="step"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M8 16a20 14 0 0 1 40 0z" fill="#ff5a1f"/><path d="M10 17l12 16M46 17l-12 16" stroke="currentColor" stroke-width="2"/><rect x="18" y="32" width="20" height="18" rx="2" fill="currentColor"/></svg><h3 data-t="s3h">It drops</h3><p data-t="s3p"></p></div>
+  </div>
+</div></section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div><h4>The Dropshop</h4><p data-t="f_tag"></p></div>
+    <div><h4 data-t="f_contact">Contact</h4><p class="ltr">hello@thedropshop.example</p></div>
+    <div><h4 data-t="f_follow">Follow</h4><p data-t="f_social"></p></div>
+  </div>
+  <div class="wrap disc">
+    <span data-t="disc"></span>
+    <details><summary data-t="credits">Photo credits</summary><ul id="credits" class="ltr"></ul></details>
+  </div>
+</footer>
+
+<script>
+{
+// Put your Amazon Associates tracking ID here (looks like "yourname-20").
+// Leave it empty until you have one: links still work, they just earn nothing.
+const TAG = "";
+
+// Product facts shared by every language: photo, category, Amazon search words, badge, photo credit.
+const PRODUCTS = [
+  {i:"lamp", c:"desk", q:"led desk lamp dimmable", t:"top", by:"TammiRockStar", lic:"by 2.0", src:"https://www.flickr.com/photos/71598304@N04/6470606187"},
+  {i:"buds", c:"tech", q:"wireless earbuds bluetooth 5.3", t:"best", by:"Fairphone", lic:"by-sa 2.0", src:"https://www.flickr.com/photos/60295192@N08/51550340624"},
+  {i:"bottle", c:"travel", q:"insulated stainless steel water bottle", by:"aMichiganMom", lic:"by 2.0", src:"https://www.flickr.com/photos/11172002@N05/4715448785"},
+  {i:"stand", c:"desk", q:"acrylic phone stand", by:"AaltoFablab", lic:"by 2.0", src:"https://www.flickr.com/photos/70184309@N07/8066077756"},
+  {i:"led", c:"home", q:"smart led strip lights app control", t:"trend", by:"nickjohnson", lic:"by 2.0", src:"https://www.flickr.com/photos/81102241@N00/5422935301"},
+  {i:"mug", c:"kitchen", q:"large ceramic coffee mug 16 oz", by:"DeaPeaJay", lic:"by-sa 2.0", src:"https://www.flickr.com/photos/30815420@N00/2569795007"},
+  {i:"bag", c:"travel", q:"anti theft travel backpack usb port laptop", by:"slgckgc", lic:"by 2.0", src:"https://www.flickr.com/photos/14771153@N04/3770457870"},
+  {i:"plant", c:"home", q:"self watering planter pot indoor", by:"Thomas Tolkien", lic:"by 2.0", src:"https://www.flickr.com/photos/38585972@N04/3576043397"},
+  {i:"blender", c:"kitchen", q:"portable blender usb rechargeable", t:"trend", by:"ginnerobot", lic:"by-sa 2.0", src:"https://www.flickr.com/photos/78011127@N00/5504062865"},
+  {i:"scale", c:"kitchen", q:"digital kitchen scale grams", by:"Cooks & Kitchens", lic:"by 2.0", src:"https://www.flickr.com/photos/53502649@N05/5022184045"},
+  {i:"bands", c:"fitness", q:"resistance bands set with handles", by:"Christos Pontikis", lic:"pdm 1.0", src:"https://www.flickr.com/photos/92854661@N07/23898625111"},
+  {i:"tracker", c:"tech", q:"smartwatch fitness tracker heart rate", by:"Janitors", lic:"by 2.0", src:"https://www.flickr.com/photos/65265630@N03/10345415843"},
+  {i:"yoga", c:"fitness", q:"non slip yoga mat thick", by:"angelntini", lic:"by 2.0", src:"https://www.flickr.com/photos/32816636@N05/45008151071"},
+  {i:"power", c:"tech", q:"portable power bank 20000mah", t:"best", by:"Neil T", lic:"by-sa 2.0", src:"https://www.flickr.com/photos/41894148532@N01/18270467721"},
+  {i:"pillow", c:"travel", q:"inflatable travel neck pillow", by:"yamagiwa2000", lic:"by 2.0", src:"https://www.flickr.com/photos/31308264@N00/14097837709"},
+  {i:"keyboard", c:"desk", q:"compact mechanical keyboard 60 percent", by:"Nebulant", lic:"by 2.0", src:"https://www.flickr.com/photos/47581723@N00/31006251357"},
+  {i:"cubes", c:"travel", q:"packing cubes set travel", by:"AngryJulieMonday", lic:"by 2.0", src:"https://www.flickr.com/photos/33731571@N07/9300690265"},
+  {i:"diffuser", c:"home", q:"ultrasonic essential oil diffuser", by:"Sulen Lee", lic:"cc0 1.0", src:"https://www.flickr.com/photos/133369866@N05/18338149122"}
+];
+const LIC = {"by":"CC BY", "by-sa":"CC BY-SA", "pdm":"Public Domain Mark", "cc0":"CC0"};
+
+// To add a language: copy one block, change the code, name, dir and every text.
+// The p list follows the PRODUCTS order above: [name, description].
+const L = {
+en:{name:"English", dir:"ltr",
+ nav_shop:"Shop", nav_how:"How it works", nav_contact:"Contact", settings:"Settings", lang_label:"Language", close:"Close", filter:"Filter by category",
+ h1:"Good finds, dropped at your door.", lead:"Handpicked gadgets for your home, desk and travels. We do the searching, Amazon does the shipping.",
+ hs_label:"What are you looking for?", hs_ph:"Try headphones, air fryer, gifts…", hs_btn:"Search",
+ shop_h:"This week's drops", shop_sub:"Every pick links to Amazon, where you see the live price, reviews and delivery time.", all:"All", search:"Search products", empty:'None of our picks match "{q}".',
+ amz_h:"Not in our picks? Amazon has it.", amz_btn:'Search Amazon for "{q}"', photo_note:"Photos show a similar item. Check the exact product on Amazon.",
+ cat:{desk:"Desk", tech:"Tech", travel:"Travel", home:"Home", kitchen:"Kitchen", fitness:"Fitness"}, tag:{top:"Top pick", best:"Bestseller", trend:"Trending"}, buy:"View on Amazon",
+ how_h:"How The Dropshop works", s1h:"We hunt", s1p:"We dig through reviews and keep only well-rated, genuinely useful products.", s2h:"You pick", s2p:'Tap "View on Amazon" to see today\'s price and buy safely through your own Amazon account.', s3h:"It drops", s3p:"Amazon packs and ships your order. Returns and support go through Amazon too.",
+ f_tag:"Curated finds, updated every week.", f_contact:"Contact", f_follow:"Follow", f_social:"Instagram and TikTok: @thedropshop", disc:"As an Amazon Associate, The Dropshop earns from qualifying purchases. Prices and availability are shown on Amazon and may change.", credits:"Photo credits", banner:"Photos are for illustration only. The actual product may look different.",
+ p:[["LED desk lamp","Dimmable, several colour temperatures, easy on the eyes for late work."],["Wireless earbuds with case","Bluetooth 5.3, around 30 hours with the charging case."],["Insulated steel water bottle","Keeps drinks cold for a day. Leak-proof lid, fits cup holders."],["Clear acrylic phone stand","Holds your phone upright for video calls and recipes."],["Smart LED strip lights","App and voice control, millions of colours, music sync."],["Large ceramic coffee mug","Big 16 oz size, dishwasher and microwave safe."],["Anti-theft travel backpack","Hidden zips, laptop sleeve and a USB charging port."],["Self-watering plant pot","A water reservoir means watering about once every two weeks."],["Portable smoothie blender","USB rechargeable, blends a smoothie in under a minute."],["Digital kitchen scale","Weighs to the gram, slim and easy to wipe clean."],["Resistance bands with handles","Five levels for a full workout at home or on the road."],["Smartwatch fitness tracker","Steps, heart rate, sleep and phone notifications on your wrist."],["Non-slip yoga mat","Thick cushioning and a grippy surface, with a carry strap."],["Portable power bank","20,000 mAh, charges a phone about four times."],["Inflatable travel neck pillow","Blows up in seconds and folds small for flights."],["Compact mechanical keyboard","Clicky 60% layout that saves desk space."],["Packing cubes set","Keeps your suitcase organised and fits more in."],["Ultrasonic aroma diffuser","Quiet mist with soft light, auto-off when the water runs out."]]},
+he:{name:"עברית", dir:"rtl",
+ nav_shop:"חנות", nav_how:"איך זה עובד", nav_contact:"צור קשר", settings:"הגדרות", lang_label:"שפה", close:"סגירה", filter:"סינון לפי קטגוריה",
+ h1:"מציאות טובות, ישר עד הדלת.", lead:"גאדג'טים נבחרים לבית, לשולחן העבודה ולטיולים. אנחנו מחפשים, אמזון שולחת.",
+ hs_label:"מה אתם מחפשים?", hs_ph:"למשל אוזניות, סיר טיגון באוויר, מתנות…", hs_btn:"חיפוש",
+ shop_h:"הדרופים של השבוע", shop_sub:"כל מוצר מוביל לאמזון, שם רואים את המחיר העדכני, ביקורות וזמן משלוח.", all:"הכול", search:"חיפוש מוצרים", empty:'אף מוצר שלנו לא מתאים ל-"{q}".',
+ amz_h:"לא מצאתם אצלנו? באמזון יש הכול.", amz_btn:'חיפוש "{q}" באמזון', photo_note:"התמונות מציגות מוצר דומה. את המוצר המדויק רואים באמזון.",
+ cat:{desk:"שולחן עבודה", tech:"טכנולוגיה", travel:"טיולים", home:"בית", kitchen:"מטבח", fitness:"כושר"}, tag:{top:"הבחירה שלנו", best:"רב מכר", trend:"טרנדי"}, buy:"לצפייה באמזון",
+ how_h:"איך The Dropshop עובדת", s1h:"אנחנו מחפשים", s1p:"אנחנו עוברים על ביקורות ומשאירים רק מוצרים עם דירוג גבוה שבאמת שימושיים.", s2h:"אתם בוחרים", s2p:'לוחצים על "לצפייה באמזון", רואים את המחיר של היום וקונים בבטחה דרך חשבון האמזון שלכם.', s3h:"זה נוחת אצלכם", s3p:"אמזון אורזת ושולחת את ההזמנה. גם החזרות ושירות לקוחות עוברים דרך אמזון.",
+ f_tag:"מציאות נבחרות, מתעדכן כל שבוע.", f_contact:"יצירת קשר", f_follow:"עקבו אחרינו", f_social:"אינסטגרם וטיקטוק: ‎@thedropshop", disc:"כשותפה בתוכנית השותפים של אמזון, The Dropshop מרוויחה מרכישות מזכות. המחירים והזמינות מוצגים באמזון ועשויים להשתנות.", credits:"קרדיט לתמונות", banner:"התמונות להמחשה בלבד. המוצר בפועל עשוי להיראות אחרת.",
+ p:[["מנורת שולחן LED","עם עמעום וכמה גווני אור, נעימה לעיניים גם בעבודה מאוחרת."],["אוזניות אלחוטיות עם קופסת טעינה","Bluetooth 5.3, כ-30 שעות עם קופסת הטעינה."],["בקבוק מים תרמי מנירוסטה","שומר על שתייה קרה יום שלם. מכסה אטום, נכנס למחזיק כוסות."],["מעמד שקוף לטלפון","מחזיק את הטלפון זקוף לשיחות וידאו ולמתכונים."],["פס תאורת LED חכם","שליטה באפליקציה ובקול, מיליוני צבעים, סנכרון למוזיקה."],["ספל קפה גדול מקרמיקה","בערך 470 מ״ל, מתאים למדיח ולמיקרוגל."],["תיק גב לטיולים נגד גניבות","רוכסנים נסתרים, תא למחשב נייד ויציאת USB לטעינה."],["עציץ עם השקיה עצמית","מיכל מים מובנה, כך שמשקים בערך פעם בשבועיים."],["בלנדר נייד לשייקים","נטען ב-USB, מכין שייק בפחות מדקה."],["משקל מטבח דיגיטלי","שוקל ברמת הגרם, דק וקל לניקוי."],["גומיות התנגדות עם ידיות","חמש דרגות קושי לאימון מלא בבית או בדרכים."],["שעון חכם למעקב כושר","צעדים, דופק, שינה והתראות מהטלפון על היד."],["מזרן יוגה נגד החלקה","ריפוד עבה ומשטח אחיזה, עם רצועת נשיאה."],["מטען נייד (פאוור בנק)","20,000mAh, מטעין טלפון בערך ארבע פעמים."],["כרית צוואר מתנפחת לטיסות","מתנפחת בשניות ומתקפלת לגודל קטן."],["מקלדת מכנית קומפקטית","פריסת 60% עם הקשה נעימה שחוסכת מקום על השולחן."],["סט קוביות אריזה","שומר על המזוודה מסודרת ומכניס בה יותר."],["מפיץ ריח אולטרסוני","ערפל שקט עם תאורה רכה, נכבה לבד כשהמים נגמרים."]]},
+ar:{name:"العربية", dir:"rtl",
+ nav_shop:"المتجر", nav_how:"كيف يعمل", nav_contact:"تواصل معنا", settings:"الإعدادات", lang_label:"اللغة", close:"إغلاق", filter:"تصفية حسب الفئة",
+ h1:"اكتشافات رائعة تصل إلى بابك.", lead:"أدوات مختارة بعناية لمنزلك ومكتبك وسفرك. نحن نبحث، وأمازون يشحن.",
+ hs_label:"عمّ تبحث؟", hs_ph:"مثلاً سماعات، قلاية هوائية، هدايا…", hs_btn:"بحث",
+ shop_h:"اختيارات هذا الأسبوع", shop_sub:"كل منتج يقودك إلى أمازون، حيث ترى السعر الحالي والتقييمات ووقت التوصيل.", all:"الكل", search:"ابحث عن منتج", empty:'لا يوجد في اختياراتنا ما يطابق "{q}".',
+ amz_h:"لم تجده هنا؟ ستجده على أمازون.", amz_btn:'ابحث عن "{q}" في أمازون', photo_note:"الصور لمنتج مشابه. تحقق من المنتج الدقيق على أمازون.",
+ cat:{desk:"المكتب", tech:"التقنية", travel:"السفر", home:"المنزل", kitchen:"المطبخ", fitness:"اللياقة"}, tag:{top:"اختيارنا", best:"الأكثر مبيعاً", trend:"رائج"}, buy:"عرض على أمازون",
+ how_h:"كيف يعمل The Dropshop", s1h:"نحن نبحث", s1p:"نراجع التقييمات ونحتفظ فقط بالمنتجات المفيدة ذات التقييم العالي.", s2h:"أنت تختار", s2p:'اضغط "عرض على أمازون" لترى سعر اليوم واشترِ بأمان من حسابك على أمازون.', s3h:"يصلك الطلب", s3p:"أمازون يجهّز طلبك ويشحنه. الإرجاع والدعم يتمان عبر أمازون أيضاً.",
+ f_tag:"اكتشافات مختارة، تُحدَّث كل أسبوع.", f_contact:"تواصل", f_follow:"تابعنا", f_social:"إنستغرام وتيك توك: ‎@thedropshop", disc:"بصفته شريكاً في برنامج أمازون، يربح The Dropshop من عمليات الشراء المؤهلة. الأسعار والتوفر معروضة على أمازون وقد تتغير.", credits:"حقوق الصور", banner:"الصور للتوضيح فقط. قد يبدو المنتج الفعلي مختلفاً.",
+ p:[["مصباح مكتب LED","قابل للتعتيم مع عدة درجات للون الضوء، مريح للعين في العمل المتأخر."],["سماعات لاسلكية مع علبة شحن","بلوتوث 5.3، حوالي 30 ساعة مع علبة الشحن."],["زجاجة ماء معزولة من الفولاذ","تحافظ على برودة المشروبات طوال اليوم. غطاء محكم وتناسب حامل الأكواب."],["حامل هاتف شفاف من الأكريليك","يُبقي هاتفك قائماً لمكالمات الفيديو والوصفات."],["شريط إضاءة LED ذكي","تحكم بالتطبيق والصوت، ملايين الألوان، مزامنة مع الموسيقى."],["كوب قهوة كبير من السيراميك","سعة 470 مل تقريباً، آمن في غسالة الصحون والميكروويف."],["حقيبة ظهر للسفر ضد السرقة","سحابات مخفية، جيب للحاسوب ومنفذ شحن USB."],["أصيص بري ذاتي","خزان ماء مدمج، فتسقي النبتة مرة كل أسبوعين تقريباً."],["خلاط عصير محمول","يُشحن عبر USB ويحضّر العصير في أقل من دقيقة."],["ميزان مطبخ رقمي","يزن بدقة الغرام، نحيف وسهل التنظيف."],["أشرطة مقاومة بمقابض","خمسة مستويات لتمرين كامل في المنزل أو السفر."],["ساعة ذكية لتتبع اللياقة","الخطوات ونبض القلب والنوم وإشعارات الهاتف على معصمك."],["سجادة يوغا مانعة للانزلاق","تبطين سميك وسطح ثابت مع حزام للحمل."],["بطارية شحن محمولة","سعة 20,000 مللي أمبير، تشحن الهاتف نحو أربع مرات."],["وسادة رقبة قابلة للنفخ","تنتفخ في ثوانٍ وتُطوى بحجم صغير للرحلات."],["لوحة مفاتيح ميكانيكية صغيرة","تصميم 60% بضغطات مميزة يوفّر مساحة المكتب."],["مجموعة مكعبات تنظيم الحقيبة","تحافظ على ترتيب حقيبتك وتتسع لأغراض أكثر."],["موزع روائح بالموجات فوق الصوتية","رذاذ هادئ مع إضاءة خافتة، ينطفئ تلقائياً عند نفاد الماء."]]},
+ru:{name:"Русский", dir:"ltr",
+ nav_shop:"Магазин", nav_how:"Как это работает", nav_contact:"Контакты", settings:"Настройки", lang_label:"Язык", close:"Закрыть", filter:"Фильтр по категории",
+ h1:"Хорошие находки с доставкой до двери.", lead:"Отобранные гаджеты для дома, рабочего стола и путешествий. Мы ищем, Amazon доставляет.",
+ hs_label:"Что вы ищете?", hs_ph:"Например, наушники, аэрогриль, подарки…", hs_btn:"Найти",
+ shop_h:"Находки недели", shop_sub:"Каждый товар ведёт на Amazon, где видны актуальная цена, отзывы и сроки доставки.", all:"Все", search:"Поиск товаров", empty:"В нашей подборке нет ничего по запросу «{q}».",
+ amz_h:"Нет в нашей подборке? Найдём на Amazon.", amz_btn:"Искать «{q}» на Amazon", photo_note:"На фото похожий товар. Точную модель смотрите на Amazon.",
+ cat:{desk:"Рабочий стол", tech:"Техника", travel:"Путешествия", home:"Дом", kitchen:"Кухня", fitness:"Фитнес"}, tag:{top:"Наш выбор", best:"Хит продаж", trend:"В тренде"}, buy:"Смотреть на Amazon",
+ how_h:"Как работает The Dropshop", s1h:"Мы ищем", s1p:"Мы изучаем отзывы и оставляем только полезные товары с высоким рейтингом.", s2h:"Вы выбираете", s2p:"Нажмите «Смотреть на Amazon», чтобы увидеть цену на сегодня, и купите через свой аккаунт Amazon.", s3h:"Заказ в пути", s3p:"Amazon упакует и отправит заказ. Возвраты и поддержка тоже через Amazon.",
+ f_tag:"Отобранные находки, обновляем каждую неделю.", f_contact:"Контакты", f_follow:"Мы в соцсетях", f_social:"Instagram и TikTok: @thedropshop", disc:"Как участник партнёрской программы Amazon, The Dropshop получает доход с квалифицированных покупок. Цены и наличие указаны на Amazon и могут меняться.", credits:"Авторы фото", banner:"Фотографии только для иллюстрации. Реальный товар может выглядеть иначе.",
+ p:[["Светодиодная настольная лампа","Регулировка яркости и цветовой температуры, бережёт глаза при работе допоздна."],["Беспроводные наушники с кейсом","Bluetooth 5.3, около 30 часов работы с зарядным кейсом."],["Термобутылка из нержавеющей стали","Сохраняет напитки холодными целый день. Герметичная крышка, подходит для подстаканника."],["Прозрачная подставка для телефона","Держит телефон вертикально для видеозвонков и рецептов."],["Умная светодиодная лента","Управление через приложение и голосом, миллионы цветов, синхронизация с музыкой."],["Большая керамическая кружка","Объём около 470 мл, можно в посудомойку и микроволновку."],["Рюкзак с защитой от краж","Скрытые молнии, отделение для ноутбука и USB-порт."],["Горшок с автополивом","Встроенный резервуар: поливать примерно раз в две недели."],["Портативный блендер для смузи","Заряжается по USB, готовит смузи меньше чем за минуту."],["Цифровые кухонные весы","Точность до грамма, тонкие и легко моются."],["Эспандеры с ручками","Пять уровней нагрузки для тренировки дома и в поездках."],["Смарт-часы с фитнес-трекером","Шаги, пульс, сон и уведомления с телефона на запястье."],["Нескользящий коврик для йоги","Толстый и мягкий, с цепкой поверхностью и ремнём для переноски."],["Портативный аккумулятор","20 000 мАч, заряжает телефон примерно четыре раза."],["Надувная подушка для шеи","Надувается за секунды и складывается для перелётов."],["Компактная механическая клавиатура","Формат 60% с приятным щелчком экономит место на столе."],["Набор органайзеров для чемодана","Порядок в чемодане и больше места для вещей."],["Ультразвуковой аромадиффузор","Тихий туман и мягкая подсветка, отключается, когда кончается вода."]]},
+es:{name:"Español", dir:"ltr",
+ nav_shop:"Tienda", nav_how:"Cómo funciona", nav_contact:"Contacto", settings:"Ajustes", lang_label:"Idioma", close:"Cerrar", filter:"Filtrar por categoría",
+ h1:"Buenos hallazgos, directo a tu puerta.", lead:"Gadgets seleccionados para tu casa, tu escritorio y tus viajes. Nosotros buscamos, Amazon envía.",
+ hs_label:"¿Qué estás buscando?", hs_ph:"Prueba auriculares, freidora de aire, regalos…", hs_btn:"Buscar",
+ shop_h:"Los hallazgos de la semana", shop_sub:"Cada producto enlaza a Amazon, donde ves el precio actual, las reseñas y el plazo de entrega.", all:"Todo", search:"Buscar productos", empty:'Ninguno de nuestros productos coincide con "{q}".',
+ amz_h:"¿No está aquí? Búscalo en Amazon.", amz_btn:'Buscar "{q}" en Amazon', photo_note:"Las fotos muestran un artículo similar. Consulta el producto exacto en Amazon.",
+ cat:{desk:"Escritorio", tech:"Tecnología", travel:"Viajes", home:"Hogar", kitchen:"Cocina", fitness:"Fitness"}, tag:{top:"Nuestra elección", best:"Más vendido", trend:"Tendencia"}, buy:"Ver en Amazon",
+ how_h:"Cómo funciona The Dropshop", s1h:"Buscamos", s1p:"Revisamos reseñas y nos quedamos solo con productos útiles y bien valorados.", s2h:"Tú eliges", s2p:'Pulsa "Ver en Amazon" para ver el precio de hoy y compra con seguridad desde tu cuenta de Amazon.', s3h:"Llega a tu puerta", s3p:"Amazon prepara y envía tu pedido. Las devoluciones y la atención también van por Amazon.",
+ f_tag:"Hallazgos seleccionados, actualizados cada semana.", f_contact:"Contacto", f_follow:"Síguenos", f_social:"Instagram y TikTok: @thedropshop", disc:"Como Afiliado de Amazon, The Dropshop obtiene ingresos por las compras adscritas que cumplen los requisitos aplicables. Los precios y la disponibilidad se muestran en Amazon y pueden cambiar.", credits:"Créditos de las fotos", banner:"Las fotos son solo ilustrativas. El producto real puede verse diferente.",
+ p:[["Lámpara LED de escritorio","Regulable, con varios tonos de luz, cómoda para la vista al trabajar de noche."],["Auriculares inalámbricos con estuche","Bluetooth 5.3, unas 30 horas con el estuche de carga."],["Botella térmica de acero inoxidable","Mantiene las bebidas frías todo el día. Tapa antigoteo, cabe en el portavasos."],["Soporte de acrílico para móvil","Mantiene el móvil de pie para videollamadas y recetas."],["Tira de luces LED inteligente","Control por app y voz, millones de colores, sincronización con la música."],["Taza de cerámica grande","Unos 470 ml, apta para lavavajillas y microondas."],["Mochila de viaje antirrobo","Cremalleras ocultas, funda para portátil y puerto de carga USB."],["Maceta con autorriego","Su depósito de agua permite regar más o menos cada dos semanas."],["Batidora portátil para smoothies","Recargable por USB, prepara un batido en menos de un minuto."],["Báscula de cocina digital","Pesa al gramo, fina y fácil de limpiar."],["Bandas de resistencia con asas","Cinco niveles para entrenar en casa o de viaje."],["Reloj inteligente deportivo","Pasos, pulso, sueño y notificaciones del móvil en tu muñeca."],["Esterilla de yoga antideslizante","Acolchado grueso y superficie con agarre, con correa para llevarla."],["Batería externa portátil","20.000 mAh, carga el móvil unas cuatro veces."],["Almohada de viaje hinchable","Se infla en segundos y se pliega pequeña para volar."],["Teclado mecánico compacto","Formato 60% con pulsación marcada que ahorra espacio."],["Set de organizadores de maleta","Mantienen la maleta ordenada y caben más cosas."],["Difusor de aromas ultrasónico","Vapor silencioso con luz suave, se apaga solo sin agua."]]},
+fr:{name:"Français", dir:"ltr",
+ nav_shop:"Boutique", nav_how:"Comment ça marche", nav_contact:"Contact", settings:"Paramètres", lang_label:"Langue", close:"Fermer", filter:"Filtrer par catégorie",
+ h1:"De bonnes trouvailles, livrées à votre porte.", lead:"Des gadgets sélectionnés pour la maison, le bureau et les voyages. On cherche, Amazon livre.",
+ hs_label:"Que cherchez-vous ?", hs_ph:"Par ex. écouteurs, friteuse sans huile, cadeaux…", hs_btn:"Rechercher",
+ shop_h:"Les trouvailles de la semaine", shop_sub:"Chaque produit renvoie vers Amazon, où vous voyez le prix actuel, les avis et le délai de livraison.", all:"Tout", search:"Rechercher un produit", empty:"Aucune de nos trouvailles ne correspond à « {q} ».",
+ amz_h:"Pas dans notre sélection ? Amazon l'a.", amz_btn:"Rechercher « {q} » sur Amazon", photo_note:"Les photos montrent un article similaire. Vérifiez le produit exact sur Amazon.",
+ cat:{desk:"Bureau", tech:"Tech", travel:"Voyage", home:"Maison", kitchen:"Cuisine", fitness:"Fitness"}, tag:{top:"Notre choix", best:"Meilleure vente", trend:"Tendance"}, buy:"Voir sur Amazon",
+ how_h:"Comment fonctionne The Dropshop", s1h:"On cherche", s1p:"Nous épluchons les avis et ne gardons que des produits utiles et bien notés.", s2h:"Vous choisissez", s2p:"Touchez « Voir sur Amazon » pour voir le prix du jour et achetez en toute sécurité avec votre compte Amazon.", s3h:"Ça arrive", s3p:"Amazon emballe et expédie votre commande. Retours et assistance passent aussi par Amazon.",
+ f_tag:"Trouvailles sélectionnées, mises à jour chaque semaine.", f_contact:"Contact", f_follow:"Suivez-nous", f_social:"Instagram et TikTok : @thedropshop", disc:"En tant que Partenaire Amazon, The Dropshop réalise un bénéfice sur les achats remplissant les conditions requises. Les prix et la disponibilité sont affichés sur Amazon et peuvent changer.", credits:"Crédits photo", banner:"Les photos sont uniquement à titre d'illustration. Le produit réel peut être différent.",
+ p:[["Lampe de bureau LED","Variateur et plusieurs teintes de lumière, douce pour les yeux le soir."],["Écouteurs sans fil avec boîtier","Bluetooth 5.3, environ 30 heures avec le boîtier de charge."],["Gourde isotherme en inox","Garde les boissons fraîches toute la journée. Bouchon étanche, tient dans un porte-gobelet."],["Support de téléphone en acrylique","Tient votre téléphone droit pour les appels vidéo et les recettes."],["Ruban LED connecté","Contrôle par appli et à la voix, des millions de couleurs, synchronisation musicale."],["Grande tasse en céramique","Environ 470 ml, passe au lave-vaisselle et au micro-ondes."],["Sac à dos de voyage antivol","Fermetures cachées, poche ordinateur et port de charge USB."],["Pot à réserve d'eau","Un réservoir intégré : arrosage environ toutes les deux semaines."],["Blender portable à smoothies","Rechargeable en USB, prépare un smoothie en moins d'une minute."],["Balance de cuisine numérique","Précise au gramme, fine et facile à nettoyer."],["Bandes élastiques avec poignées","Cinq niveaux pour un entraînement complet à la maison ou en voyage."],["Montre connectée sport","Pas, fréquence cardiaque, sommeil et notifications au poignet."],["Tapis de yoga antidérapant","Épais et confortable, surface adhérente et sangle de transport."],["Batterie externe portable","20 000 mAh, recharge un téléphone environ quatre fois."],["Coussin de voyage gonflable","Se gonfle en quelques secondes et se plie pour l'avion."],["Clavier mécanique compact","Format 60 % au toucher net, qui libère de la place sur le bureau."],["Set de cubes de rangement","Une valise bien rangée, avec plus de place."],["Diffuseur d'arômes à ultrasons","Brume silencieuse et lumière douce, arrêt automatique sans eau."]]},
+de:{name:"Deutsch", dir:"ltr",
+ nav_shop:"Shop", nav_how:"So funktioniert's", nav_contact:"Kontakt", settings:"Einstellungen", lang_label:"Sprache", close:"Schließen", filter:"Nach Kategorie filtern",
+ h1:"Gute Funde, direkt vor deine Tür.", lead:"Ausgewählte Gadgets für Zuhause, Schreibtisch und Reisen. Wir suchen, Amazon liefert.",
+ hs_label:"Wonach suchst du?", hs_ph:"Zum Beispiel Kopfhörer, Heißluftfritteuse, Geschenke…", hs_btn:"Suchen",
+ shop_h:"Die Funde der Woche", shop_sub:"Jedes Produkt führt zu Amazon, wo du den aktuellen Preis, Bewertungen und die Lieferzeit siehst.", all:"Alle", search:"Produkte suchen", empty:"Keiner unserer Funde passt zu „{q}“.",
+ amz_h:"Nicht dabei? Amazon hat es.", amz_btn:"„{q}“ auf Amazon suchen", photo_note:"Die Fotos zeigen ein ähnliches Produkt. Das genaue Modell siehst du auf Amazon.",
+ cat:{desk:"Schreibtisch", tech:"Technik", travel:"Reisen", home:"Zuhause", kitchen:"Küche", fitness:"Fitness"}, tag:{top:"Unser Tipp", best:"Bestseller", trend:"Im Trend"}, buy:"Auf Amazon ansehen",
+ how_h:"So funktioniert The Dropshop", s1h:"Wir suchen", s1p:"Wir lesen Bewertungen und behalten nur nützliche, gut bewertete Produkte.", s2h:"Du wählst", s2p:"Tippe auf „Auf Amazon ansehen“, um den heutigen Preis zu sehen, und kaufe sicher über dein Amazon-Konto.", s3h:"Es kommt an", s3p:"Amazon verpackt und verschickt deine Bestellung. Rücksendungen und Support laufen ebenfalls über Amazon.",
+ f_tag:"Ausgewählte Funde, jede Woche neu.", f_contact:"Kontakt", f_follow:"Folge uns", f_social:"Instagram und TikTok: @thedropshop", disc:"Als Amazon-Partner verdient The Dropshop an qualifizierten Verkäufen. Preise und Verfügbarkeit werden auf Amazon angezeigt und können sich ändern.", credits:"Bildnachweise", banner:"Die Fotos dienen nur zur Veranschaulichung. Das echte Produkt kann anders aussehen.",
+ p:[["LED-Schreibtischlampe","Dimmbar mit mehreren Lichtfarben, angenehm für die Augen bei später Arbeit."],["Kabellose Ohrhörer mit Ladecase","Bluetooth 5.3, etwa 30 Stunden mit dem Ladecase."],["Isolierte Edelstahl-Trinkflasche","Hält Getränke einen ganzen Tag kalt. Auslaufsicherer Deckel, passt in Getränkehalter."],["Handyständer aus Acryl","Hält dein Handy aufrecht für Videoanrufe und Rezepte."],["Smarter LED-Streifen","Steuerung per App und Sprache, Millionen Farben, Musiksynchronisation."],["Große Keramik-Kaffeetasse","Etwa 470 ml, spülmaschinen- und mikrowellenfest."],["Diebstahlsicherer Reiserucksack","Versteckte Reißverschlüsse, Laptopfach und USB-Ladeanschluss."],["Selbstbewässernder Blumentopf","Mit Wasserreservoir: gießen nur etwa alle zwei Wochen."],["Tragbarer Smoothie-Mixer","Per USB aufladbar, mixt einen Smoothie in unter einer Minute."],["Digitale Küchenwaage","Grammgenau, flach und leicht zu reinigen."],["Widerstandsbänder mit Griffen","Fünf Stufen für ein volles Training zu Hause oder unterwegs."],["Smartwatch mit Fitnesstracker","Schritte, Puls, Schlaf und Handy-Benachrichtigungen am Handgelenk."],["Rutschfeste Yogamatte","Dick gepolstert, griffige Oberfläche, mit Tragegurt."],["Powerbank","20.000 mAh, lädt ein Handy etwa viermal."],["Aufblasbares Reisekissen","In Sekunden aufgeblasen und klein gefaltet für Flüge."],["Kompakte mechanische Tastatur","60-%-Layout mit klarem Anschlag, spart Platz auf dem Tisch."],["Packwürfel-Set","Hält den Koffer ordentlich und schafft mehr Platz."],["Ultraschall-Aromadiffusor","Leiser Nebel mit sanftem Licht, schaltet ohne Wasser automatisch ab."]]}
+};
+
+// Amazon departments: the slug of each department's Best Sellers page (amazon.com/gp/bestsellers/<slug>).
+const DEPTS = ["electronics","wireless","home-garden","appliances","fashion","beauty","hpc","toys-and-games","videogames","baby-products","books","sporting-goods","pet-supplies","automotive","hi","office-products","arts-crafts","grocery"];
+// Department texts per language; n follows the DEPTS order.
+const D = {
+en:{nav:"Departments", h:"Shop all of Amazon", sub:"Every department, millions of products. Tap one to browse it on Amazon.",
+ n:["Electronics","Cell phones","Home & kitchen","Appliances","Fashion","Beauty","Health & household","Toys & games","Video games","Baby","Books","Sports & outdoors","Pet supplies","Automotive","Tools & home improvement","Office products","Arts & crafts","Grocery"]},
+he:{nav:"מחלקות", h:"כל המחלקות של אמזון", sub:"כל מחלקה, מיליוני מוצרים. לחצו על מחלקה כדי לגלוש בה באמזון.",
+ n:["אלקטרוניקה","טלפונים סלולריים","בית ומטבח","מכשירי חשמל","אופנה","יופי וטיפוח","בריאות ומשק בית","צעצועים ומשחקים","משחקי וידאו","תינוקות","ספרים","ספורט ושטח","מוצרים לחיות מחמד","רכב","כלי עבודה ושיפוצים","ציוד משרדי","יצירה ואומנות","מזון ומכולת"]},
+ar:{nav:"الأقسام", h:"تسوّق كل أقسام أمازون", sub:"كل الأقسام وملايين المنتجات. اضغط على قسم لتتصفحه على أمازون.",
+ n:["الإلكترونيات","الهواتف المحمولة","المنزل والمطبخ","الأجهزة المنزلية","الأزياء","الجمال","الصحة والمنزل","الألعاب","ألعاب الفيديو","الأطفال الرضع","الكتب","الرياضة والهواء الطلق","مستلزمات الحيوانات الأليفة","السيارات","الأدوات وتحسين المنزل","مستلزمات المكتب","الفنون والحرف","البقالة"]},
+ru:{nav:"Отделы", h:"Все отделы Amazon", sub:"Все отделы и миллионы товаров. Нажмите на отдел, чтобы открыть его на Amazon.",
+ n:["Электроника","Мобильные телефоны","Дом и кухня","Бытовая техника","Мода","Красота","Здоровье и быт","Игрушки и игры","Видеоигры","Детские товары","Книги","Спорт и отдых","Товары для животных","Автотовары","Инструменты и ремонт","Товары для офиса","Хобби и творчество","Продукты"]},
+es:{nav:"Departamentos", h:"Todos los departamentos de Amazon", sub:"Todos los departamentos, millones de productos. Toca uno para verlo en Amazon.",
+ n:["Electrónica","Móviles","Hogar y cocina","Electrodomésticos","Moda","Belleza","Salud y hogar","Juguetes y juegos","Videojuegos","Bebé","Libros","Deportes y aire libre","Mascotas","Coche y moto","Bricolaje y herramientas","Oficina","Manualidades","Alimentación"]},
+fr:{nav:"Rayons", h:"Tous les rayons d'Amazon", sub:"Tous les rayons, des millions de produits. Touchez-en un pour le parcourir sur Amazon.",
+ n:["Électronique","Téléphones mobiles","Maison et cuisine","Électroménager","Mode","Beauté","Santé et maison","Jouets et jeux","Jeux vidéo","Bébé","Livres","Sports et plein air","Animalerie","Auto et moto","Bricolage","Fournitures de bureau","Loisirs créatifs","Épicerie"]},
+de:{nav:"Kategorien", h:"Alle Kategorien bei Amazon", sub:"Alle Kategorien, Millionen Produkte. Tippe auf eine, um sie auf Amazon zu durchstöbern.",
+ n:["Elektronik","Handys","Haushalt & Küche","Haushaltsgeräte","Mode","Beauty","Gesundheit & Haushalt","Spielzeug","Videospiele","Baby","Bücher","Sport & Freizeit","Haustierbedarf","Auto","Baumarkt","Bürobedarf","Basteln","Lebensmittel"]}
+};
+
+const CATS = ["all", ...new Set(PRODUCTS.map(p => p.c))];
+const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let cat = store.get("dropshop-cat"); if (!CATS.includes(cat)) cat = "all";
+let lang = store.get("dropshop-lang");
+if (!L[lang]) { const nav = (navigator.language || "en").slice(0,2).toLowerCase(); lang = L[nav] ? nav : "en"; }
+
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const amazon = words => "https://www.amazon.com/s?k=" + encodeURIComponent(words) + (TAG ? "&tag=" + encodeURIComponent(TAG) : "");
+const $ = id => document.getElementById(id);
+const chips = $("chips"), grid = $("grid"), q = $("q"), hq = $("hq"), gear = $("gear"), panel = $("panel"), langs = $("langs");
+
+function renderChips() {
+  const T = L[lang];
+  chips.setAttribute("aria-label", T.filter);
+  chips.innerHTML = CATS.map(c => `<button class="chip" type="button" data-c="${c}" aria-pressed="${c === cat}">${esc(c === "all" ? T.all : T.cat[c])}</button>`).join("");
+}
+function render() {
+  const T = L[lang], raw = q.value.trim(), term = raw.toLowerCase();
+  const words = term.split(/\s+/).filter(Boolean);
+  const list = PRODUCTS.map((p, k) => ({...p, n:T.p[k][0], d:T.p[k][1], cn:T.cat[p.c],
+      hay:[T.p[k][0], T.p[k][1], T.cat[p.c], L.en.p[k][0], L.en.p[k][1], L.en.cat[p.c], p.q].join(" ").toLowerCase()}))
+    .filter(p => (cat === "all" || p.c === cat || words.length) && words.every(w => p.hay.includes(w)));
+  let html = list.map(p => `
+    <article class="card">
+      <div class="pic">${p.t ? `<span class="tag">${esc(T.tag[p.t])}</span>` : ""}<img src="img/${p.i}.jpg" alt="${esc(p.n)}" loading="lazy" width="800" height="600"></div>
+      <div class="body">
+        <span class="cat">${esc(p.cn)}</span>
+        <h3>${esc(p.n)}</h3>
+        <p>${esc(p.d)}</p>
+        <a class="buy" href="${esc(amazon(p.q))}" rel="sponsored">${esc(T.buy)} <span class="arr" aria-hidden="true">↗</span></a>
+      </div>
+    </article>`).join("");
+  if (raw) {
+    if (!list.length) html += `<div class="empty">${esc(T.empty.replace("{q}", raw))}</div>`;
+    html += `<div class="amz"><h3>${esc(T.amz_h)}</h3><a class="btn" href="${esc(amazon(raw))}" rel="sponsored">${esc(T.amz_btn.replace("{q}", raw))} <span class="arr" aria-hidden="true">↗</span></a></div>`;
+  }
+  grid.innerHTML = html;
+}
+function renderDepts() {
+  const T = D[lang];
+  $("navDept").textContent = T.nav; $("deptH").textContent = T.h; $("deptSub").textContent = T.sub;
+  $("depts").innerHTML = DEPTS.map((alias, k) => `<a class="dept" href="${esc("https://www.amazon.com/gp/bestsellers/" + alias + (TAG ? "?tag=" + encodeURIComponent(TAG) : ""))}" rel="sponsored"><span>${esc(T.n[k])}</span><span class="arr" aria-hidden="true">↗</span></a>`).join("");
+}
+function renderLangs() {
+  langs.innerHTML = Object.entries(L).map(([code, v]) => `<label class="lang" lang="${code}" dir="${v.dir}"><input type="radio" name="lang" id="lang-${code}" value="${code}" ${code === lang ? "checked" : ""}>${esc(v.name)}<small>${code.toUpperCase()}</small></label>`).join("");
+}
+function renderCredits() {
+  $("credits").innerHTML = PRODUCTS.map((p, k) => {
+    const [code, ver] = p.lic.split(" ");
+    return `<li>${esc(L.en.p[k][0])}: <a href="${esc(p.src)}">${esc(p.by)}</a>, ${esc(LIC[code] || code)}${code === "pdm" ? "" : " " + esc(ver)}</li>`;
+  }).join("");
+}
+function applyLang() {
+  const T = L[lang], root = document.documentElement;
+  root.lang = lang; root.dir = T.dir;
+  document.querySelectorAll("[data-t]").forEach(el => { el.textContent = T[el.dataset.t]; });
+  q.placeholder = T.search; q.setAttribute("aria-label", T.search);
+  hq.placeholder = T.hs_ph;
+  $("close").setAttribute("aria-label", T.close);
+  gear.setAttribute("aria-label", T.settings + ": " + T.lang_label);
+  $("curLang").textContent = T.name;
+  renderChips(); render(); renderDepts(); renderLangs();
+}
+function openPanel(open) {
+  panel.hidden = !open; gear.setAttribute("aria-expanded", open);
+  if (open) { const c = panel.querySelector("input:checked"); if (c) c.focus(); }
+}
+
+gear.addEventListener("click", () => openPanel(panel.hidden));
+$("close").addEventListener("click", () => { openPanel(false); gear.focus(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !panel.hidden) { openPanel(false); gear.focus(); } });
+document.addEventListener("click", e => { if (!panel.hidden && !panel.contains(e.target) && !gear.contains(e.target)) openPanel(false); });
+langs.addEventListener("change", e => {
+  if (e.target.name !== "lang") return;
+  lang = e.target.value; store.set("dropshop-lang", lang); applyLang();
+  const c = panel.querySelector("input:checked"); if (c) c.focus();
+});
+chips.addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  cat = b.dataset.c; store.set("dropshop-cat", cat); renderChips(); render();
+});
+q.addEventListener("input", () => { hq.value = q.value; render(); });
+hq.addEventListener("input", () => { q.value = hq.value; render(); });
+$("hsForm").addEventListener("submit", e => {
+  e.preventDefault(); q.value = hq.value; render();
+  $("shop").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+});
+
+// skyline
+const far = $("far"), near = $("near");
+let s = 7;
+const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+let x = 0, f = "", n = "";
+while (x < 1200) { const w = 40 + rnd() * 60, h = 60 + rnd() * 110; f += `<rect x="${x}" y="${380 - h}" width="${w}" height="${h}"/>`; x += w + 4; }
+x = 0;
+while (x < 1200) { const w = 50 + rnd() * 70, h = 30 + rnd() * 70; n += `<rect x="${x}" y="${380 - h}" width="${w}" height="${h}"/>`; x += w; }
+far.innerHTML = f; near.innerHTML = n;
+
+renderCredits(); applyLang();
+}
+</script>
+</body>
+</html>
